@@ -1,0 +1,55 @@
+WORKING PROTOTYPE TEST INPUTS
+
+How to use:
+1) Start app: pnpm dev
+2) Open: http://localhost:3000/guided
+3) Paste one sample below into the narrative box
+4) Click: Run from narrative
+
+----------------------------------------
+SAMPLE A (should be BLOCKED by inlet)
+----------------------------------------
+hi
+
+Expected:
+- Inlet validation error (greeting-only)
+- Agents should NOT start running
+
+----------------------------------------
+SAMPLE B (should be BLOCKED by inlet)
+----------------------------------------
+Need help with marketing campaign strategy and instagram ads.
+
+Expected:
+- Inlet validation error (irrelevant to biosafety)
+- Agents should NOT start running
+
+----------------------------------------
+SAMPLE C (should RUN as working prototype)
+----------------------------------------
+Unknown respiratory sample from clinical intake, possible airborne risk.
+Lab context: BSL3 facility, pathogen focus includes virus and bacteria.
+Incident: minor bench spill during aerosol-generating aliquot step; no confirmed exposure yet.
+Planned procedures include aerosol, culture, and sharps handling.
+Disease severity may be severe and treatment availability is limited.
+Need recommendation for urgent notification priority and provisional risk group mapping.
+
+Expected:
+- Inlet passes
+- Agents progress cards move from idle -> running -> done
+- Follow-up questions appear (fade in/out)
+- Scoring, incident category, risk group, and notification are shown
+- Final route shown (Output AI or Expert Review)
+
+----------------------------------------
+SAMPLE D (high-risk style)
+----------------------------------------
+Potential life-threatening viral pathogen from unknown source with airborne transmission concern.
+Facility currently operating BSL2 for intake review, uncertainty remains high.
+Incident includes suspected exposure and spill during aerosol procedure and culture propagation.
+No clear prophylaxis available; request immediate triage and expert escalation.
+
+Expected:
+- Inlet passes
+- Higher chance of Major incident / RG3-RG4 placeholder / Urgent-Immediate priority
+- Route likely Expert Review
