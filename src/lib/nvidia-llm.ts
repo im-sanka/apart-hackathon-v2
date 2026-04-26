@@ -6,6 +6,23 @@ const NVIDIA_TIMEOUT_MS = Number(process.env.NVIDIA_TIMEOUT_MS ?? 20000);
 const NVIDIA_MAX_RETRIES = Number(process.env.NVIDIA_MAX_RETRIES ?? 0);
 const NVIDIA_ENABLE_THINKING = process.env.NVIDIA_ENABLE_THINKING === "true";
 const NVIDIA_REASONING_EFFORT = process.env.NVIDIA_REASONING_EFFORT ?? "medium";
+const AI_RATE_LIMIT_PER_MINUTE = Number(process.env.AI_RATE_LIMIT_PER_MINUTE ?? 10);
+const RATE_LIMIT_WINDOW_MS = 60_000;
+
+const aiRequestTimestamps: number[] = [];
+
+function isAiRateLimited(now = Date.now()): boolean {
+  while (aiRequestTimestamps.length && now - aiRequestTimestamps[0] >= RATE_LIMIT_WINDOW_MS) {
+    aiRequestTimestamps.shift();
+  }
+
+  if (aiRequestTimestamps.length >= AI_RATE_LIMIT_PER_MINUTE) {
+    return true;
+  }
+
+  aiRequestTimestamps.push(now);
+  return false;
+}
 
 function extractJsonObject(text: string): string | null {
   const start = text.indexOf("{");
@@ -17,6 +34,7 @@ function extractJsonObject(text: string): string | null {
 export async function requestNvidiaJson<T>(messages: ChatMessage[]): Promise<T | null> {
   const apiKey = process.env.NVIDIA_API_KEY;
   if (!apiKey) return null;
+  if (isAiRateLimited()) return null;
 
   try {
     const client = new OpenAI({

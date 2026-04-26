@@ -1,6 +1,8 @@
 import { runNotificationAgent } from "@/lib/agents/notification-agent";
 import type { QuestionnaireInput, RiskGroupResult, ScoringResult } from "@/lib/types";
 
+export const maxDuration = 60;
+
 type NotificationPayload = {
   questionnaire: QuestionnaireInput;
   scoring: ScoringResult;

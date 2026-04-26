@@ -1,6 +1,8 @@
 import { runRiskGroupAgent } from "@/lib/agents/risk-group-agent";
 import type { ScoringResult } from "@/lib/types";
 
+export const maxDuration = 60;
+
 type RiskPayload = {
   scoring: ScoringResult;
 };
